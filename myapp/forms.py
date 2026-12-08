@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Post, Profile
+from .models import Post, Profile, Tag
 
 
 class ProfileForm(forms.ModelForm):
