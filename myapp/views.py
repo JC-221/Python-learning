@@ -116,3 +116,38 @@ def post_delete(request, pk):
         return redirect("user_posts", user_id=author_id)
     context = {"post": post}
     return render(request, "myapp/post_delete.html", context)
+
+def post_create(request, user_id):
+    author = get_object_or_404(User, pk=user_id)
+    if request.method == "POST":
+        form = PostForm(request.POST)
+        if form.is_valid():
+            post = form.save(commit=False) # not saved yet
+            post.author = author # set the foreign key
+            post.save()
+            form.save_m2m() # now save the ticked tags
+        return redirect("post_detail", pk=post.pk)
+    else:
+        form = PostForm()
+        context = {"form": form, "action": "Write", "author": author}
+        return render(request, "myapp/post_form.html", context)
+
+def tag_list(request):
+    tags = Tag.objects.all()
+    return render(request, "myapp/tag_list.html", {"tags": tags})
+def tag_create(request):
+    if request.method == "POST":
+        form = TagForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("tag_list")
+    else:
+        form = TagForm()
+    return render(request, "myapp/tag_form.html", {"form": form})
+
+def tag_detail(request, pk):
+    tag = get_object_or_404(Tag, pk=pk)
+    posts = tag.posts.select_related("author") # reverse side
+    context = {"tag": tag, "posts": posts}
+    return render(request, "myapp/tag_detail.html", context)
+
