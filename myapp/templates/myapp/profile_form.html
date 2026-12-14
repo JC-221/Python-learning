@@ -1,0 +1,34 @@
+
+{% extends "myapp/base.html" %}
+
+{% block title %}{{ action }} Profile{% endblock %}
+
+{% block content %}
+
+<h1>{{ action }} Profile</h1>
+
+<div class="form-card">
+
+    <p>Profile for: <strong>{{ owner.username }}</strong></p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            {{ action }} Profile
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'user_list' %}">
+        Cancel
+    </a>
+
+</div>
+
+{% endblock %}

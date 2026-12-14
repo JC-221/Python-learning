@@ -1,18 +1,44 @@
+
 {% extends "myapp/base.html" %}
+
 {% block title %}Tags{% endblock %}
+
 {% block content %}
-<h2>Tags</h2>
-<p><a href="{% url 'tag_create' %}">+ Add a tag</a></p>
-<ul>
-{% for tag in tags %}
-<li>
-<a href="{% url 'tag_detail' tag.pk %}">{{ tag.name }}</a>
-({{ tag.posts.count }} posts)
-</li>
-{% empty %}
-<li>No tags yet.</li>
-{% endfor %}
-</ul>
+
+<h1>Explore Topics</h1>
+
+<p>Discover posts according to their topics.</p>
+
+<a href="{% url 'tag_create' %}" class="btn">
+    + Add New Tag
+</a>
+
+<br><br>
+
+<div class="card">
+
+    {% for tag in tags %}
+
+        <div class="card">
+
+            <h3>
+                <a href="{% url 'tag_detail' tag.pk %}">
+                    {{ tag.name }}
+                </a>
+            </h3>
+
+            <p>
+                {{ tag.posts.count }} post(s)
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p>No tags available yet.</p>
+
+    {% endfor %}
+
+</div>
+
 {% endblock %}
-
-

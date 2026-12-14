@@ -1,33 +1,69 @@
-{% block title %}Users{% endblock %}
+
+{% extends "myapp/base.html" %}
+
+{% block title %}Community Members{% endblock %}
+
 {% block content %}
-<h2>All users</h2>
-<table>
-<tr>
-<th>Username</th><th>Email</th><th>Profile</th><th>Posts</th>
-</tr>
 
-{% for u in users %}
-<tr>
-<td>{{ u.username }}</td>
-<td>{{ u.email }}</td>
-<td>
-{% if u.profile %}
-&#10003; <a href="{% url 'profile_detail' u.profile.pk %}">View</a>
-{% else %}
-&#10007; <a href="{% url 'profile_create' u.id %}">Create</a>
-{% endif %}
-</td
+<h1>Our Community Members</h1>
 
->
-<td>
-<a href="{% url 'user_posts' u.id %}">{{ u.posts.count }} post(s)</a>
-</td>
+<p>Explore users who are part of our community.</p>
 
+<div class="card">
 
-</tr>
-{% empty %}
-<tr><td>No users yet. Add some in the admin.</td></tr>
-{% endfor %}
-</table>
+    <table>
+
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Profile</th>
+            <th>Posts</th>
+        </tr>
+
+        {% for u in users %}
+
+        <tr>
+
+            <td>{{ u.username }}</td>
+
+            <td>{{ u.email|default:"Not provided" }}</td>
+
+            <td>
+
+                {% if u.profile %}
+
+                    <a href="{% url 'profile_detail' u.profile.pk %}">
+                        View Profile
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'profile_create' u.id %}">
+                        Create Profile
+                    </a>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+                <a href="{% url 'user_posts' u.id %}">
+                    {{ u.posts.count }} Posts
+                </a>
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="4">No users available.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
 {% endblock %}
-
